@@ -1,0 +1,22 @@
+test_adb_command (__main__.Test.test_adb_command) ... ok
+test_adb_loss (__main__.Test.test_adb_loss) ... ok
+test_adb_not_success_until_confirm (__main__.Test.test_adb_not_success_until_confirm) ... ok
+test_archive_corruption (__main__.Test.test_archive_corruption) ... ok
+test_corrupt_assets (__main__.Test.test_corrupt_assets) ... ok
+test_corrupt_original (__main__.Test.test_corrupt_original) ... ok
+test_format_audit (__main__.Test.test_format_audit) ... ok
+test_http (__main__.Test.test_http) ... ok
+test_manual_apply_and_restore (__main__.Test.test_manual_apply_and_restore) ... ok
+test_manual_session (__main__.Test.test_manual_session) ... ok
+test_no_backup_no_apply (__main__.Test.test_no_backup_no_apply) ... ok
+test_original_no_overwrite (__main__.Test.test_original_no_overwrite) ... ok
+test_recover_pack (__main__.Test.test_recover_pack) ... ok
+test_rehearsal (__main__.Test.test_rehearsal) ... ok
+test_remote_pull_hash (__main__.Test.test_remote_pull_hash) ... ok
+test_stale (__main__.Test.test_stale) ... ok
+test_zip_traversal (__main__.Test.test_zip_traversal) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.247s
+
+OK

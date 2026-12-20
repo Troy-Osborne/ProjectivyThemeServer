@@ -1,0 +1,23 @@
+test_abandoned_stage_not_a_snapshot (test_studio.StudioTest.test_abandoned_stage_not_a_snapshot) ... ok
+test_capture_preserves_source (test_studio.StudioTest.test_capture_preserves_source) ... ok
+test_corruption_blocks_restore_copy (test_studio.StudioTest.test_corruption_blocks_restore_copy) ... ok
+test_disk_limit (test_studio.StudioTest.test_disk_limit) ... ok
+test_independent_recovery_corruption (test_studio.StudioTest.test_independent_recovery_corruption) ... ok
+test_independent_recovery_verification (test_studio.StudioTest.test_independent_recovery_verification) ... ok
+test_interrupted_capture_is_not_committed (test_studio.StudioTest.test_interrupted_capture_is_not_committed) ... ok
+test_invalid_metadata_size (test_studio.StudioTest.test_invalid_metadata_size) ... ok
+test_invalid_source (test_studio.StudioTest.test_invalid_source) ... ok
+test_non_object_manifest (test_studio.StudioTest.test_non_object_manifest) ... ok
+test_receipt_missing (test_studio.StudioTest.test_receipt_missing) ... ok
+test_recovery_copy_unique (test_studio.StudioTest.test_recovery_copy_unique) ... ok
+test_source_changes_mid_capture (test_studio.StudioTest.test_source_changes_mid_capture) ... ok
+test_subsequent_capture_does_not_overwrite (test_studio.StudioTest.test_subsequent_capture_does_not_overwrite) ... ok
+test_symlink_not_accepted (test_studio.StudioTest.test_symlink_not_accepted) ... ok
+test_terminal_check_creates_no_vault (test_studio.StudioTest.test_terminal_check_creates_no_vault) ... ok
+test_terminal_end_to_end (test_studio.StudioTest.test_terminal_end_to_end) ... ok
+test_unknown_snapshot (test_studio.StudioTest.test_unknown_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.092s
+
+OK
