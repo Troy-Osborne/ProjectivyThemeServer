@@ -1,0 +1,56 @@
+# Projectivy Studio — TV bootstrap
+
+**0.3-bootstrap.2 — manual, local-only.** This is a new minimal implementation, not a reconstruction of the missing Icon Studio 0.2 source. It does not change the launcher, use ADB, install plugins, or assert that any backup is restorable.
+
+## Run on TV (Termux)
+
+First-time setup:
+
+```sh
+pkg install git python
+git clone https://github.com/Troy-Osborne/ProjectivyThemeServer
+cd ProjectivyThemeServer
+bash run.sh
+```
+
+Later:
+
+```sh
+cd ~/ProjectivyThemeServer
+bash run.sh
+```
+
+To allow reading exports from Downloads, explicitly run `termux-setup-storage` and grant the Android storage permission when asked. If the installed Android/Termux version does not expose Downloads, use `bash run.sh --exports /path/to/accessible/folder`. No storage permission is needed for the private vault.
+
+Read-only environment check: `bash run.sh --check`.
+
+## Current workflow
+
+1. Use Projectivy's supported export interface to create an actual .plbackup in Downloads.
+2. Choose **1** and capture that file. Label the first one "original".
+3. Choose **2** and verify the vault; integrity is NOT restoration verification.
+4. Choose **3** to create a uniquely named recovery copy in an accessible existing folder, preferably independent storage. Nothing is automatically imported.
+5. Keep the matching .plbackup.json integrity receipt with the file; use **5** to verify the recovery copy without relying on a vault. You can also use `bash run.sh --verify-copy /path/to/recovery.plbackup`.
+6. Choose **4** for the real-TV restore rehearsal guidance.
+
+The vault lives outside the repository at ~/.projectivy-studio/vault. It is private to Termux and may be lost if Termux app data is cleared or Termux is removed. A copy on the same TV is not an independent backup. Keep an independent copy before experimenting.
+
+All exports remain opaque. No original export or completed vault snapshot is overwritten by the program. Copies are limited to 128 MiB with a 32 MiB free-space reserve. A power-loss interruption may leave a recovery file without its receipt; do not count it as verified. Interrupted captures leave uncommitted staging directories that are excluded from the vault inventory. This is not power-loss-certified, and local filesystem permissions are not tamper-proof.
+
+## Tests and evidence
+
+```sh
+python -m unittest -v test_studio
+```
+
+Tests use synthetic bytes and temporary directories. The supplied 17-test report and original test source are preserved in legacy/. The original module is missing, so the 17 tests cannot yet be independently rerun. The new test suite is separate.
+
+## Next milestones
+
+1. Real-TV export and manually supervised restore gate.
+2. Versioned theme manifests with previews and compatibility checks.
+3. Read-only plugin inventory, followed by reviewed plugin changes using supported installer workflows.
+4. Durable change transactions and recovery journal, tested with interruption and explicit owner approval.
+5. Remote-friendly companion after the physical restore gate.
+
+No private exports, device identifiers, credentials, or proprietary Projectivy assets belong in this public repository.
