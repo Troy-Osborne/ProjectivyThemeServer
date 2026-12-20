@@ -54,3 +54,44 @@ Tests use synthetic bytes and temporary directories. The supplied 17-test report
 5. Remote-friendly companion after the physical restore gate.
 
 No private exports, device identifiers, credentials, or proprietary Projectivy assets belong in this public repository.
+
+## Studio 0.4 desktop editor
+
+For batch animation, run `python serve_editor.py` (Windows: `py -3 serve_editor.py`)
+and open `http://127.0.0.1:8765/` in a current desktop browser. Use **Load example
+logos** for a synthetic collection or add your own PNG, JPEG or WebP originals.
+The editor runs offline and keeps projects and icon exports separate from the
+Termux backup workflow above.
+
+See [the editor guide](docs/STUDIO.md), [verification results](docs/VERIFICATION.md)
+and [the frozen evaluation protocol](docs/EXPERIMENT_PROTOCOL.md).
+
+## Studio 0.5 — Windows-first, TV optional
+
+**Windows: double-click `Projectivy_Studio.cmd`** from the extracted repository.
+Python 3.9+ and a modern installed browser are the only editor requirements.
+No Termux, Android Studio, Node.js, virtual machine, network connection, or
+Projectivy installation is required to create, edit, preview, save or export
+logos. On Linux/macOS run `python3 desktop.py`. The original
+`py -3 serve_editor.py` / `python3 serve_editor.py` command still works.
+
+Optional developer QA (not required to make themes):
+
+```cmd
+Projectivy_Studio.cmd smoke
+Projectivy_Studio.cmd standard
+Projectivy_Studio.cmd extended
+```
+
+Smoke uses only Python. Standard adds the eight renderer tests, Chromium
+workflow, independent Pillow decode, and virtual APNG/PNG staging with its
+actual media ZIP. Extended adds the frozen 0.4 research campaign. Install
+Node.js, Playwright (library only, no extra browser), and Pillow separately
+if you choose the full QA path. Missing requirements fail the corresponding
+stage with a diagnostic; they never install software or block the editor.
+Reports remain under ignored `studio-runs/`.
+
+Device profiles and deployment planning are optional, separate tools. They
+work offline with virtual or historical observations and cannot apply launcher
+settings. See [device workflow and acceptance gates](docs/DEVICES.md) and
+[0.5 verification evidence](docs/VERIFICATION_05.md).
