@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projectivy Studio</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true">◈</span><div><h1>Projectivy Studio</h1><p>Local logo animation editor · 0.4</p></div></div>
+  <nav aria-label="Project">
+    <button id="undo">Undo</button><button id="redo">Redo</button>
+    <button id="open">Open project</button><input id="project-file" type="file" accept=".pstudio" hidden>
+    <button id="save">Save project</button><button id="export" class="primary">Export selected</button>
+  </nav>
+</header>
+<div class="status-bar"><div id="status" class="status" role="status">Add logos to start a project.</div><button id="cancel" hidden>Cancel job</button></div>
+<main>
+  <div class="workspace">
+    <section class="preview panel" aria-labelledby="collection-title">
+      <div class="section-head">
+        <div><h2 id="collection-title">Logo collection</h2><p id="selection-count">0 selected</p></div>
+        <div class="controls"><button id="example">Load example logos</button><button id="upload" class="primary">Add logos</button>
+          <input id="images" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden></div>
+      </div>
+      <div class="preview-options controls">
+        <button id="select-all">Select all</button><button id="select-none">Clear selection</button>
+        <label>Grid view <select id="grid-view"><option value="output">Output</option><option value="original">Originals</option></select></label>
+        <label>Background <select id="background"><option value="transparent">Transparent</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
+        <label>Preview quality <select id="quality"><option value="64">Draft · 64 px</option><option value="128">Balanced · 128 px</option><option value="exact">Match export · inspector</option></select></label>
+        <label class="check"><input id="low-motion" type="checkbox"> Static preview</label>
+      </div>
+      <div id="board" class="board transparent" aria-label="Logo preview grid">
+        <div id="empty"><span aria-hidden="true">◇</span><h3>Your collection starts here</h3><p>Add PNG, JPEG or WebP logos, or explore the synthetic examples.</p></div>
+        <div id="grid" class="grid"></div>
+      </div>
+      <div class="timeline">
+        <div class="controls"><button id="play">Play</button><button id="replay">Replay</button>
+          <label class="check"><input id="simulate" type="checkbox"> TV focus simulation</label>
+          <div id="dpad" class="controls" hidden aria-label="Simulated D-pad">
+            <button data-direction="left" aria-label="Move left">←</button><button data-direction="up" aria-label="Move up">↑</button>
+            <button data-direction="down" aria-label="Move down">↓</button><button data-direction="right" aria-label="Move right">→</button>
+          </div>
+        </div>
+        <label class="scrub"><span>Timeline</span><input id="scrub" type="range" min="0" max="1" step="0.001" value="0"><output id="time">0.00 s</output></label>
+      </div>
+      <div class="comparison">
+        <div class="section-head"><div><h3>Original / output</h3><p id="active-name">Choose a logo to compare.</p></div></div>
+        <div class="compare-grid">
+          <figure><canvas id="original" width="128" height="128" aria-label="Original logo"></canvas><figcaption>Original</figcaption></figure>
+          <figure><canvas id="output" width="128" height="128" aria-label="Evaluated output"></canvas><figcaption>Output</figcaption></figure>
+        </div>
+        <p id="observation" class="muted"></p>
+      </div>
+    </section>
+    <aside class="side">
+      <section class="panel editor" aria-labelledby="animation-title">
+        <div class="section-head"><div><h2 id="animation-title">Animation recipe</h2><p id="scope-note">Shared recipe for the collection</p></div></div>
+        <div class="controls scope" aria-label="Recipe scope">
+          <button id="shared" aria-pressed="true">Shared</button><button id="individual" aria-pressed="false">Individual</button><button id="reset-override" hidden>Reset override</button>
+        </div>
+        <div class="controls scope recipe-files"><button id="open-recipe">Open recipe JSON</button><button id="save-recipe">Save recipe JSON</button>
+          <input id="recipe-file" type="file" accept=".json,application/json" hidden></div>
+        <div class="editor-form">
+          <label>Composition <select id="composition"><option value="parallel">Parallel</option><option value="sequential">Sequential</option></select></label>
+          <label>Manual recipe <select id="defaults"><option value="">Choose a default</option><option value="sweep">Sweep + outline</option><option value="reveal">Colour reveal</option><option value="glow">Edge glow</option><option value="static">Static</option></select></label>
+        </div>
+        <div id="layers"></div>
+        <div class="controls add"><select id="mapping" aria-label="New effect"></select><button id="add-layer">Add effect</button></div>
+        <fieldset><legend>Palette</legend><div id="palette" class="controls"></div>
+          <div class="controls protect"><label>Protect original colour <input id="brand-colour" type="color" value="#ffffff"></label><button id="protect">Protect</button></div>
+          <div id="protected" class="controls"></div>
+        </fieldset>
+      </section>
+      <section class="panel settings" aria-labelledby="export-title">
+        <div class="section-head"><div><h2 id="export-title">Render settings</h2><p>Transparent APNG + PNG fallback</p></div></div>
+        <div class="editor-form"><label>Preset <select id="preset"><option value="draft">Draft</option><option value="standard" selected>Standard</option><option value="detail">Detail</option><option value="custom">Custom</option></select></label>
+        <label>Size (px) <input id="size" type="number" min="64" max="384"></label>
+        <label>Frames per second <input id="fps" type="number" min="6" max="24"></label>
+        <label>Duration (s) <input id="seconds" type="number" min=".5" max="2" step=".1"></label></div>
+        <p id="estimate" class="muted"></p>
+      </section>
+    </aside>
+  </div>
+  <section class="panel ideas" aria-labelledby="ideas-title">
+    <div class="section-head"><div><h2 id="ideas-title">Explore alternatives</h2><p>Preview samples for the inspected logo. Apply a candidate explicitly.</p></div></div>
+    <div class="controls">
+      <label>Palette relationship <select id="relationship"></select></label><button id="palettes">Compare palettes</button>
+      <label>Seed <input id="seed" type="number" value="41" min="0" max="4294967295"></label>
+      <label>Suggestions <select id="budget"><option>12</option><option>18</option><option>24</option></select></label>
+      <button id="generate">Generate suggestions</button><button id="candidate-receipt" hidden>Save sampling receipt</button>
+    </div>
+    <div id="swatches" class="suggestions"></div><div id="candidates" class="suggestions"></div>
+    <details class="features"><summary>Observed and derived features</summary><p id="feature-data" class="muted">Choose a logo.</p></details>
+  </section>
+  <footer class="controls"><button id="recover">Reopen checkpoint</button><button id="recover-previous">Reopen previous checkpoint</button><span>Projects and exports stay in this browser and on this computer.</span></footer>
+</main>
+</body>
+</html>

@@ -145,10 +145,9 @@ async function main() {
     const inputs = await Promise.all(names.map(async name => [name, (await fs.readFile(path.join(folder, name))).toString('base64')]));
     const evaluated = await page.evaluate(campaign, inputs);
     await fs.writeFile(path.join(folder, 'experiment.json'), JSON.stringify(evaluated, null, 2) + '\n');
-    const {rows, ...summary} = evaluated;
-    delete summary.prospective.splits;
-    summary.prospective.splitCount = evaluated.prospective.splits.length;
-    console.log(JSON.stringify(summary, null, 2));
+    const {rows, prospective, ...summary} = evaluated;
+    const {splits, ...metrics} = prospective;
+    console.log(JSON.stringify({...summary, prospective: {...metrics, splitCount: splits.length}}, null, 2));
   } finally {
     await browser.close();
   }

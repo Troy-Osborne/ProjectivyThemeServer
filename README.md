@@ -54,3 +54,14 @@ Tests use synthetic bytes and temporary directories. The supplied 17-test report
 5. Remote-friendly companion after the physical restore gate.
 
 No private exports, device identifiers, credentials, or proprietary Projectivy assets belong in this public repository.
+
+## Studio 0.4 desktop editor
+
+For batch animation, run `python serve_editor.py` (Windows: `py -3 serve_editor.py`)
+and open `http://127.0.0.1:8765/` in a current desktop browser. Use **Load example
+logos** for a synthetic collection or add your own PNG, JPEG or WebP originals.
+The editor runs offline and keeps projects and icon exports separate from the
+Termux backup workflow above.
+
+See [the editor guide](docs/STUDIO.md), [verification results](docs/VERIFICATION.md)
+and [the frozen evaluation protocol](docs/EXPERIMENT_PROTOCOL.md).
