@@ -3,3 +3,5 @@ __pycache__/
 *.plbackup
 *.partial
 .projectivy-studio/
+studio-runs/
+node_modules/

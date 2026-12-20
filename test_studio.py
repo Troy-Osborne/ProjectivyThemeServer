@@ -77,7 +77,12 @@ class StudioTest(unittest.TestCase):
 
     def test_symlink_not_accepted(self):
         link = self.root / "linked.plbackup"
-        link.symlink_to(self.source)
+        try:
+            link.symlink_to(self.source)
+        except OSError as error:
+            if getattr(error, "winerror", None) == 1314:
+                self.skipTest("Windows symlink privilege unavailable")
+            raise
         with self.assertRaises(ValueError):
             self.vault.capture(link, "linked")
 

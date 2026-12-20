@@ -1,10 +1,10 @@
-const {chromium} = require('playwright');
+const {launch} = require('./browser_launch.cjs');
 const fs = require('node:fs/promises');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 
 async function main() {
-  const browser = await chromium.launch({executablePath: process.env.CHROMIUM || '/usr/bin/chromium', args: ['--no-sandbox']});
+  const browser = await launch();
   try {
     const page = await browser.newPage();
     await page.goto(process.env.STUDIO_URL || 'http://127.0.0.1:8765');
